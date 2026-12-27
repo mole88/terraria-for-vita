@@ -6,8 +6,8 @@
   <img src="docs/readme/hero.png" alt="PS Vita showing a snowy forest in Terraria" width="640">
 </p>
 <p align="center">
-  <a href="https://github.com/mole88/terraria-for-vita/releases/download/v0.4/TerrariaVitaInstaller-win-x64.zip"><strong>Download the Windows x64 installer (v0.4)</strong></a>
-  &nbsp;&middot;&nbsp; <a href="https://github.com/mole88/terraria-for-vita/releases/tag/v0.4">Installation guide</a>
+  <a href="https://github.com/mole88/terraria-for-vita/releases/download/v0.4.1/TerrariaVitaInstaller-win-x64.zip"><strong>Download the Windows x64 installer (v0.4.1)</strong></a>
+  &nbsp;&middot;&nbsp; <a href="https://github.com/mole88/terraria-for-vita/releases/tag/v0.4.1">Installation guide</a>
 </p>
 <p align="center">
   <a href="#installation">Installation</a> &nbsp;&middot;&nbsp; <a href="#controls">Controls</a> &nbsp;&middot;&nbsp;
@@ -28,7 +28,7 @@ You need Windows 10/11 x64 and a homebrew-enabled Vita with [VitaShell](https://
 Allow 5 GB on the system drive, 4 GB for output, up to 2.5 GB extra for Steam and at least 3.5 GB on `ux0:`.
 The build takes about an hour. The first build needs internet to download tools from GitHub and PyPI.
 
-1. Download [TerrariaVitaInstaller-win-x64.zip](https://github.com/mole88/terraria-for-vita/releases/download/v0.4/TerrariaVitaInstaller-win-x64.zip) (154 MiB).
+1. Download [TerrariaVitaInstaller-win-x64.zip](https://github.com/mole88/terraria-for-vita/releases/download/v0.4.1/TerrariaVitaInstaller-win-x64.zip) (154 MiB).
    Extract the entire ZIP to a local NTFS folder. The installer is unsigned. Keep the inner archives intact and run `TerrariaVitaInstaller.exe` without administrator rights.
 2. Set **Output folder** to an empty folder outside the game and installer folders.
 3. Choose **one** of the following options.
@@ -127,7 +127,7 @@ ux0:data/terraria-native/
 The installer checks `Terraria.exe` and `Content`, translates the game code into C, applies the Vita changes and compiles it with VitaSDK.
 It packages graphics, sound and music from your copy separately. This is why installing the VPK alone leaves the game without its data.
 
-The [source tree](docs/DEVELOPMENT.md) contains the host support library and its tests. For the Windows builder, use [Releases](https://github.com/mole88/terraria-for-vita/releases/tag/v0.4).
+The [source tree](docs/DEVELOPMENT.md) contains the host support library and its tests. For the Windows builder, use [Releases](https://github.com/mole88/terraria-for-vita/releases/tag/v0.4.1).
 
 ## <img src="docs/readme/icons/credits.svg" alt="" width="28" align="absmiddle">&nbsp;Credits
 

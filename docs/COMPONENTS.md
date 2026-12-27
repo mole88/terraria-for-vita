@@ -1,13 +1,13 @@
 # Windows installer 0.4 components
 
-The [installer](https://github.com/mole88/terraria-for-vita/releases/tag/v0.4) includes a Windows GUI, a local build kit and supporting tools. It builds Terraria 1.4.6.2 for PS Vita. The installer is unsigned.
+The [installer](https://github.com/mole88/terraria-for-vita/releases/tag/v0.4.1) includes a Windows GUI, a local build kit and supporting tools. It builds Terraria 1.4.6.2 for PS Vita. The installer is unsigned.
 
 ## Source and notices
 
 - **Windows GUI** - Extract `installer-src.zip` and follow `BUILD.md`. Use .NET SDK 10.0.401 on Windows x64.
 - **Build scripts** - `source.zip` contains the Python build scripts and the Vita-specific edits. The build obtains game inputs locally. Keep your inputs, VPK, game data and saves private.
 - **Steam download** - [DepotDownloader 3.4.0](https://github.com/SteamRE/DepotDownloader/tree/DepotDownloader_3.4.0) is a separate GPL-2.0 program. Its modified source is in `native.zip/depot/ClientSource.zip` alongside the license. The changes select the supported manifest, use .NET 10 and keep account settings in memory. See `THIRD-PARTY.txt` for the build command. You can also use the official Steam client.
-- **SteamKit2 3.2.0** - The unmodified LGPL-2.1-only library is a separate DLL. Download the [corresponding source](https://github.com/mole88/terraria-for-vita/releases/download/v0.4/SteamKit2-3.2.0-source.zip) from this release or [upstream](https://github.com/SteamRE/SteamKit/tree/c31ce16a766c35a0a3a94a6802f13e9bbd2a1281). With .NET 8, build `SteamKit2/SteamKit2/SteamKit2.csproj` in Release mode. For a modified client, build DepotDownloader against your library, then run that client separately. The installer validates its managed cache.
+- **SteamKit2 3.2.0** - The unmodified LGPL-2.1-only library is a separate DLL. Download the [corresponding source](https://github.com/mole88/terraria-for-vita/releases/download/v0.4.1/SteamKit2-3.2.0-source.zip) from this release or [upstream](https://github.com/SteamRE/SteamKit/tree/c31ce16a766c35a0a3a94a6802f13e9bbd2a1281). With .NET 8, build `SteamKit2/SteamKit2/SteamKit2.csproj` in Release mode. For a modified client, build DepotDownloader against your library, then run that client separately. The installer validates its managed cache.
 - **Notices** - `licenses.zip` contains dependency licenses, upstream notices and the additional source inventory. The original component licenses govern each dependency. The project MIT license does not cover Terraria or third-party components.
 
 ## What ships in the installer
