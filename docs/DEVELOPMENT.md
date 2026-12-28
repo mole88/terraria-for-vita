@@ -3,7 +3,7 @@
 The source tree builds a small C library for shared types, memory allocation and front and rear touch input.
 To build the VPK, use the [Windows installer](https://github.com/mole88/terraria-for-vita/releases/tag/v0.4.1).
 
-For GUI build instructions and third-party sources, see [installer components](COMPONENTS.md).
+The installer source is in [installer](../installer/BUILD.md). For third-party sources, see [installer components](COMPONENTS.md).
 
 ## Build and test on a host
 

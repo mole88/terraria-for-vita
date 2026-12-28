@@ -1,0 +1,49 @@
+{
+ "schema": 1,
+ "terraria_version": "1.4.6.2",
+ "editions": {
+  "steam-1.4.6.2": {
+   "description": "Steam Windows Terraria 1.4.6.2",
+   "terraria_exe": {
+    "relpath": "Terraria.exe",
+    "workspace_relpath": "steam-1.4.6.2/Terraria.exe",
+    "size": 26686976,
+    "sha256": "b328576badf48c4247d2c841dbce2c69f768d5e85491d21f72fc36c2d2d3bb01"
+   },
+   "optional_files": {
+    "ReLogic.Native.dll": {
+     "relpath": "ReLogic.Native.dll",
+     "workspace_relpath": "steam-1.4.6.2/ReLogic.Native.dll",
+     "size": 99840,
+     "sha256": "0c132a8967c4cf437b3edbddb00f8e224b989ca8b90252fd965f73dca7f531a0"
+    },
+    "OpenNAT.dll": {
+     "relpath": "OpenNAT.dll",
+     "workspace_relpath": "steam-1.4.6.2/OpenNAT.dll",
+     "size": 64512,
+     "sha256": "cde962c2ce8e04fcdb3b7b06a152d1b49444b04bc8c4f42e75e1f446bd89b744"
+    }
+   },
+   "content": {
+    "relpath": "Content",
+    "file_count": 16008,
+    "total_bytes": 739708145,
+    "tree_sha256_format": "sha256_lines_hex_2sp_relpath_lf_sorted_utf8",
+    "tree_sha256": "ff8cf3a71442a725e5d4c28cd8359e175218cd8eae0e923011df819cfef83727"
+   },
+   "terraria_version": "1.4.6.2",
+   "cur_release": 329,
+   "steam": {
+    "appid": "105600",
+    "branch": "public",
+    "depot": "105601",
+    "buildid": "27049944",
+    "manifest": "7870542231852314838"
+   }
+  }
+ },
+ "notes": {
+  "steam-1.4.5.8": "Steam app 105600 / depot 105601 / manifest 2046220459945595868. Downloaded through the official client; all 16017 file sizes and SHA-1 digests matched the manifest before these SHA-256 values were pinned.",
+  "tree_sha256_format": "SHA-256 over UTF-8 lines '<file_sha256>  <posix_relpath>\\n' sorted lexicographically by posix_relpath under Content/."
+ }
+}

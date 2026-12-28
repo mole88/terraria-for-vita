@@ -1,6 +1,8 @@
 /build/
 /build-*/
 /out/
+/installer/bin/
+/installer/obj/
 /.cache/
 /.idea/
 /.vscode/

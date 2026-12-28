@@ -116,7 +116,7 @@ ux0:data/terraria-native/
 The installer checks `Terraria.exe` and `Content`, translates the game code into C, applies the Vita changes and compiles it with VitaSDK.
 It packages graphics, sound and music from your copy separately. This is why installing the VPK alone leaves the game without its data.
 
-The [source tree](docs/DEVELOPMENT.md) contains the host support library and its tests. For the Windows builder, use [Releases](https://github.com/mole88/terraria-for-vita/releases/tag/v0.4.1).
+The repository contains the [installer source](installer/BUILD.md) and a small [support library](docs/DEVELOPMENT.md) with its tests. The build scripts ship inside the [release](https://github.com/mole88/terraria-for-vita/releases/tag/v0.4.1).
 
 ## <img src="docs/readme/icons/credits.svg" alt="" width="28" align="absmiddle">&nbsp;Credits
 
