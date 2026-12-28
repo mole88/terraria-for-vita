@@ -1,9 +1,9 @@
-<h1 align="center"><img src="docs/readme/title.svg" alt="TerrariaVita" height="96"></h1>
+<h1 align="center">
+  <img src="docs/readme/title.svg" alt="TerrariaVita" height="60" align="top"><br>
+  <img src="docs/readme/hero.png" alt="PS Vita showing a snowy forest in Terraria" width="640" align="top">
+</h1>
 <p align="center">
   An unofficial native port of Terraria 1.4.6.2 for PlayStation Vita
-</p>
-<p align="center">
-  <img src="docs/readme/hero.png" alt="PS Vita showing a snowy forest in Terraria" width="640">
 </p>
 <p align="center">
   <a href="https://github.com/mole88/terraria-for-vita/releases/download/v0.4.1/TerrariaVitaInstaller-win-x64.zip"><img src="docs/readme/badges/download.svg" alt="Download the Windows installer v0.4.1"></a>
@@ -125,7 +125,7 @@ The [source tree](docs/DEVELOPMENT.md) contains the host support library and its
   [ILSpy](https://github.com/icsharpcode/ILSpy), [Roslyn](https://github.com/dotnet/roslyn).
 - The header uses the [PS Vita photo](https://commons.wikimedia.org/wiki/File:PlayStation-Vita-1101-FL.png) by Evan-Amos (public domain)
   and [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand) by Patrick Wagesreiter (OFL).
-  The pixel icons, badges, Vita buttons and ground strips were [drawn for this project](tools/readme_art.py).
+  The pixel icons, badges, Vita buttons and ground strips were drawn for this project.
 - Claude, Codex and Gemini helped write the code under the maintainer's direction.
 
 ## <img src="docs/readme/icons/license.svg" alt="" width="28" align="absmiddle">&nbsp;License

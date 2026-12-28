@@ -16,12 +16,6 @@ cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 ```
 
-## README artwork
-
-Run `python3 tools/readme_art.py` to regenerate the README icons, badges, Vita buttons and ground strips.
-For a new release, change the version in `BADGES` first.
-Add `--check` to list outdated files without changing them.
-
 The project code is [MIT-licensed](../LICENSE).
 Terraria belongs to Re-Logic. This project is not affiliated with or endorsed by
 Re-Logic or Sony Interactive Entertainment.
