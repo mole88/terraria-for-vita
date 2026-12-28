@@ -6,76 +6,65 @@
   <img src="docs/readme/hero.png" alt="PS Vita showing a snowy forest in Terraria" width="640">
 </p>
 <p align="center">
-  <a href="https://github.com/mole88/terraria-for-vita/releases/download/v0.4.1/TerrariaVitaInstaller-win-x64.zip"><strong>Download the Windows x64 installer (v0.4.1)</strong></a>
-  &nbsp;&middot;&nbsp; <a href="https://github.com/mole88/terraria-for-vita/releases/tag/v0.4.1">Installation guide</a>
+  <a href="https://github.com/mole88/terraria-for-vita/releases/download/v0.4.1/TerrariaVitaInstaller-win-x64.zip"><img src="docs/readme/badges/download.svg" alt="Download the Windows installer v0.4.1"></a>
+  <a href="https://store.steampowered.com/app/105600/Terraria/"><img src="docs/readme/badges/terraria.svg" alt="Terraria 1.4.6.2"></a>
+  <a href="#status"><img src="docs/readme/badges/platform.svg" alt="Platform: PS Vita"></a>
+  <a href="LICENSE"><img src="docs/readme/badges/license.svg" alt="License: MIT"></a>
 </p>
 <p align="center">
-  <a href="#installation">Installation</a> &nbsp;&middot;&nbsp; <a href="#controls">Controls</a> &nbsp;&middot;&nbsp;
-  <a href="#screenshots">Screenshots</a> &nbsp;&middot;&nbsp; <a href="#status">Status</a> &nbsp;&middot;&nbsp;
+  <a href="#installation">Installation</a> &middot;
+  <a href="#controls">Controls</a> &middot;
+  <a href="#screenshots">Screenshots</a> &middot;
+  <a href="#status">Status</a> &middot;
   <a href="#known-issues">Known issues</a>
 </p>
 <p align="center"><img src="docs/readme/surface.svg" alt="" width="880"></p>
 
 > [!IMPORTANT]
-> You need your own Windows copy of **Terraria 1.4.6.2** from [Steam](https://store.steampowered.com/app/105600/Terraria/).
-> The installer builds **both the VPK and the game data** on your PC.
-> Updating from 0.3? Back up `players/` and `worlds/` under `ux0:data/terraria-native/steam-329/` before updating the same app.
-> GOG copies and Terraria 1.4.5.8 are unsupported.
+> You need your own Windows copy of **Terraria 1.4.6.2** from [Steam](https://store.steampowered.com/app/105600/Terraria/). GOG copies and other versions are unsupported.
 
 ## <img src="docs/readme/icons/installation.svg" alt="" width="28" align="absmiddle">&nbsp;Installation
 
-You need Windows 10/11 x64 and a homebrew-enabled Vita with [VitaShell](https://github.com/TheOfficialFloW/VitaShell/releases).
-Allow 5 GB on the system drive, 4 GB for output, up to 2.5 GB extra for Steam and at least 3.5 GB on `ux0:`.
-The build takes about an hour. The first build needs internet to download tools from GitHub and PyPI.
+You need a Windows 10/11 x64 PC with 12 GB free and a homebrew-enabled Vita with [VitaShell](https://github.com/TheOfficialFloW/VitaShell/releases) and 3.5 GB free.
+The [full guide](docs/INSTALLATION.md) covers every step in detail.
 
-1. Download [TerrariaVitaInstaller-win-x64.zip](https://github.com/mole88/terraria-for-vita/releases/download/v0.4.1/TerrariaVitaInstaller-win-x64.zip) (154 MiB).
-   Extract the entire ZIP to a local NTFS folder. The installer is unsigned. Keep the inner archives intact and run `TerrariaVitaInstaller.exe` without administrator rights.
-2. Set **Output folder** to an empty folder outside the game and installer folders.
-3. Choose **one** of the following options.
+1. **Build.** Extract the entire [installer ZIP](https://github.com/mole88/terraria-for-vita/releases/download/v0.4.1/TerrariaVitaInstaller-win-x64.zip) and run `TerrariaVitaInstaller.exe`. Select your game folder and an empty output folder, then click **Build for PS Vita**. This takes about an hour.
+2. **Copy.** Transfer the `terraria-native` folder to `ux0:data/` with VitaShell.
+3. **Install.** Transfer `terraria.vpk`, open it in VitaShell and start the game from LiveArea.
 
-| Your copy | What to do |
-| --- | --- |
-| Steam 1.4.6.2 already installed | Under **Game source**, select the folder containing `Terraria.exe` and `Content`. Click **Build for PS Vita**. Once the tools are cached, this works offline. |
-| Steam, automatic | Click **Download 1.4.6.2** and confirm. If asked, scan the QR code in [Steam Mobile](https://store.steampowered.com/mobile). The installer finds or downloads the required version and starts the build. |
-| Steam, official client | Follow the Steam console steps below. This also works if you prefer to sign in only through Steam. |
-
-<details>
-<summary><strong>Steam console instructions</strong> &middot; Use these if Steam has already updated the game past 1.4.6.2 or Steam Guard flags the QR sign-in.</summary>
-
-Decline any unexpected or suspicious sign-in. In the Steam desktop client, sign in with the account that owns Terraria.
-Click **Steam console** and **OK** in the installer. Paste the copied command into Steam and press Enter.
-
-```text
-download_depot 105600 105601 7870542231852314838
-```
-
-Wait for the download to finish. Under **Game source**, select the folder shown by Steam, usually
-`steamapps\content\app_105600\depot_105601`. Click **Build for PS Vita**.
-Keep the EXE and Content from the same unmodified copy. The installer rejects every other version.
-
-</details>
-
-### Transfer to your Vita
-
-When the installer says **Ready for VitaShell**, click **Open folder**. Connect the Vita via USB or FTP in VitaShell.
-
-1. For a first installation, copy the whole `terraria-native` folder into `ux0:data/`. For an update, keep your saves and replace only `content/` and `music/` under `steam-329/`. If your v0.3 game data is unchanged, skip this step and install the new VPK.
-   Check for `ux0:data/terraria-native/steam-329/content/` and `ux0:data/terraria-native/steam-329/music/`.
-2. Copy `terraria.vpk` to the Vita, open it in VitaShell and confirm installation.
-3. Start **Terraria 1.4.6.2** from LiveArea.
-
-**Already playing 1.4.5.8?** Back up `players/` and `worlds/` first. The new version is a separate app with its own data.
-Your characters and worlds appear in its lists. It saves its own copies and leaves the 1.4.5.8 files unchanged. The new copies cannot go back.
+- **Steam has a newer version?** [Get 1.4.6.2](docs/INSTALLATION.md#get-terraria-1462-from-steam) first.
+- **Already have the port?** Back up your saves and follow the [update steps](docs/INSTALLATION.md#update-the-port).
 
 ## <img src="docs/readme/icons/controls.svg" alt="" width="28" align="absmiddle">&nbsp;Controls
 
-| Button | Action | Button | Action |
-| --- | --- | --- | --- |
-| Left stick | Move | &#10005; | Jump |
-| Right stick | Aim | R / L | Use item / Grapple |
-| &#9675; | Interact | &#9633; (hold) | Smart cursor |
-| &#9651; | Inventory | D-pad | Hotbar, quick heal and buff |
-| START | Map (Settings with the inventory open) | START + SELECT | Save and exit |
+<table>
+  <tr>
+    <td align="center" width="92"><img src="docs/readme/buttons/left-stick.svg" alt="Left stick" align="absmiddle"></td><td>Move</td>
+    <td align="center" width="72"><img src="docs/readme/buttons/right-stick.svg" alt="Right stick" align="absmiddle"></td><td>Aim</td>
+  </tr>
+  <tr>
+    <td align="center" width="92"><img src="docs/readme/buttons/l.svg" alt="L" align="absmiddle"></td><td>Grapple</td>
+    <td align="center" width="72"><img src="docs/readme/buttons/r.svg" alt="R" align="absmiddle"></td><td>Use item</td>
+  </tr>
+  <tr>
+    <td align="center" width="92"><img src="docs/readme/buttons/dpad-left-right.svg" alt="D-pad left and right" align="absmiddle"></td><td>Hotbar</td>
+    <td align="center" width="72"><img src="docs/readme/buttons/triangle.svg" alt="Triangle" align="absmiddle"></td><td>Inventory</td>
+  </tr>
+  <tr>
+    <td align="center" width="92"><img src="docs/readme/buttons/dpad-up-down.svg" alt="D-pad up and down" align="absmiddle"></td><td>Quick heal / buff</td>
+    <td align="center" width="72"><img src="docs/readme/buttons/circle.svg" alt="Circle" align="absmiddle"></td><td>Interact</td>
+  </tr>
+  <tr>
+    <td align="center" width="92"><img src="docs/readme/buttons/start.svg" alt="START" align="absmiddle"></td><td>Map</td>
+    <td align="center" width="72"><img src="docs/readme/buttons/cross.svg" alt="Cross" align="absmiddle"></td><td>Jump</td>
+  </tr>
+  <tr>
+    <td align="center" width="92"><img src="docs/readme/buttons/select.svg" alt="SELECT" align="absmiddle"></td><td>Mount</td>
+    <td align="center" width="72"><img src="docs/readme/buttons/square.svg" alt="Square" align="absmiddle"></td><td>Smart cursor (hold)</td>
+  </tr>
+</table>
+
+<img src="docs/readme/buttons/start.svg" alt="START" align="absmiddle"> + <img src="docs/readme/buttons/select.svg" alt="SELECT" align="absmiddle"> saves and exits. With the inventory open, <img src="docs/readme/buttons/start.svg" alt="START" align="absmiddle"> opens Settings.
 
 The touchscreen and rear touch pad also work. There are four more presets and full rebinding in **Settings &#8594; Controls**.
 
@@ -136,7 +125,7 @@ The [source tree](docs/DEVELOPMENT.md) contains the host support library and its
   [ILSpy](https://github.com/icsharpcode/ILSpy), [Roslyn](https://github.com/dotnet/roslyn).
 - The header uses the [PS Vita photo](https://commons.wikimedia.org/wiki/File:PlayStation-Vita-1101-FL.png) by Evan-Amos (public domain)
   and [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand) by Patrick Wagesreiter (OFL).
-  The pixel icons and ground strips were [drawn for this project](tools/readme_art.py).
+  The pixel icons, badges, Vita buttons and ground strips were [drawn for this project](tools/readme_art.py).
 - Claude, Codex and Gemini helped write the code under the maintainer's direction.
 
 ## <img src="docs/readme/icons/license.svg" alt="" width="28" align="absmiddle">&nbsp;License
