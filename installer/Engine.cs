@@ -16,7 +16,7 @@ internal sealed class Engine(Action<Step> notify, CancellationToken token)
         parts is ["TRACE", "ILSpy" or "Terraria" or "ReLogic" or "ExtractLibs" or "ExtractTables" or
                   "SeedWorld" or "PatchWorker" or "Bases" or "Retry" or "Edits" or "Generators" or
                   "Tables" or "Gameplay" or "Worldgen" or "Auxiliary" or "Manifest" or "CMake" or
-                  "Ninja" or "Content" or "Music" or "CopiedInputs" or "VerifyVpk" or
+                  "Ninja" or "PackVpk" or "StageVpk" or "Content" or "Music" or "CopiedInputs" or "VerifyVpk" or
                   "VerifyMusic" or "VerifyContent" or "Receipt" or
                   "regen" or "gen_npc_profile" or "gen_npc_state" or "gen_projectile_state" or
                   "gen_flex_wand" or "gen_golf_materials" or "gen_gore_sets" or "gen_inventory_data" or
@@ -45,7 +45,8 @@ internal sealed class Engine(Action<Step> notify, CancellationToken token)
         ["Libraries"] = "Reading game libraries", ["Decompile"] = "Preparing game source",
         ["Tables"] = "Extracting game tables", ["Patch"] = "Reconstructing native files",
         ["Translate"] = "Generating native code", ["Configure"] = "Preparing the Vita compiler",
-        ["Compile"] = "Compiling for PS Vita", ["Assets"] = "Converting textures, fonts and sounds",
+        ["Compile"] = "Compiling for PS Vita", ["Package"] = "Packaging the VPK",
+        ["Assets"] = "Converting textures, fonts and sounds",
         ["Music"] = "Converting music", ["Verify"] = "Verifying the VPK and data", ["Publish"] = "Checking the output"
     };
     internal static string? PatchFailure(string[] parts)

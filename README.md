@@ -6,7 +6,7 @@
   An unofficial native port of Terraria 1.4.6.2 for PlayStation Vita
 </p>
 <p align="center">
-  <a href="https://github.com/mole88/terraria-for-vita/releases/download/v0.4.1/TerrariaVitaInstaller-win-x64.zip"><img src="docs/readme/badges/download.svg" alt="Download the Windows installer v0.4.1"></a>
+  <a href="https://github.com/mole88/terraria-for-vita/releases/download/v0.4.2/TerrariaVitaInstaller-win-x64.zip"><img src="docs/readme/badges/download.svg" alt="Download the Windows installer v0.4.2"></a>
   <a href="https://store.steampowered.com/app/105600/Terraria/"><img src="docs/readme/badges/terraria.svg" alt="Terraria 1.4.6.2"></a>
   <a href="#status"><img src="docs/readme/badges/platform.svg" alt="Platform: PS Vita"></a>
   <a href="LICENSE"><img src="docs/readme/badges/license.svg" alt="License: MIT"></a>
@@ -28,7 +28,7 @@
 You need a Windows 10/11 x64 PC with 12 GB free and a homebrew-enabled Vita with [VitaShell](https://github.com/TheOfficialFloW/VitaShell/releases) and 3.5 GB free.
 The [full guide](docs/INSTALLATION.md) covers every step in detail.
 
-1. **Build.** Extract the entire [installer ZIP](https://github.com/mole88/terraria-for-vita/releases/download/v0.4.1/TerrariaVitaInstaller-win-x64.zip) and run `TerrariaVitaInstaller.exe`. Select your game folder and an empty output folder, then click **Build for PS Vita**. This takes about an hour.
+1. **Build.** Extract the entire [installer ZIP](https://github.com/mole88/terraria-for-vita/releases/download/v0.4.2/TerrariaVitaInstaller-win-x64.zip) and run `TerrariaVitaInstaller.exe`. Select your game folder and an empty output folder, then click **Build for PS Vita**. This takes about an hour.
 2. **Copy.** Transfer the `terraria-native` folder to `ux0:data/` with VitaShell.
 3. **Install.** Transfer `terraria.vpk`, open it in VitaShell and start the game from LiveArea.
 
@@ -116,7 +116,7 @@ ux0:data/terraria-native/
 The installer checks `Terraria.exe` and `Content`, translates the game code into C, applies the Vita changes and compiles it with VitaSDK.
 It packages graphics, sound and music from your copy separately. This is why installing the VPK alone leaves the game without its data.
 
-The repository contains the [installer source](installer/BUILD.md) and a small [support library](docs/DEVELOPMENT.md) with its tests. The build scripts ship inside the [release](https://github.com/mole88/terraria-for-vita/releases/tag/v0.4.1).
+The repository contains the [installer source](installer/BUILD.md) and a small [support library](docs/DEVELOPMENT.md) with its tests. The build scripts ship inside the [release](https://github.com/mole88/terraria-for-vita/releases/tag/v0.4.2).
 
 ## <img src="docs/readme/icons/credits.svg" alt="" width="28" align="absmiddle">&nbsp;Credits
 

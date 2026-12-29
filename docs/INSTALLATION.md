@@ -20,7 +20,7 @@ The build takes about an hour. It creates **both the VPK and the game data** on 
 
 ## Build on your PC
 
-1. Download [TerrariaVitaInstaller-win-x64.zip](https://github.com/mole88/terraria-for-vita/releases/download/v0.4.1/TerrariaVitaInstaller-win-x64.zip) (154 MiB).
+1. Download [TerrariaVitaInstaller-win-x64.zip](https://github.com/mole88/terraria-for-vita/releases/download/v0.4.2/TerrariaVitaInstaller-win-x64.zip) (154 MiB).
    Extract the entire ZIP to a local NTFS folder and keep the inner archives intact.
 2. Run `TerrariaVitaInstaller.exe` without administrator rights. The installer is unsigned.
 3. Set **Output folder** to an empty folder outside the game and installer folders.
