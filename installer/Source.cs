@@ -31,7 +31,7 @@ internal sealed record Source(string Folder, string Exe, string Version, string 
         var info = FileVersionInfo.GetVersionInfo(exe);
         string version = $"{info.FileMajorPart}.{info.FileMinorPart}.{info.FileBuildPart}.{info.FilePrivatePart}";
         var hint = File.Exists(Path.Combine(folder, "steam_api.dll")) ||
-            folder.Contains("steamapps", StringComparison.OrdinalIgnoreCase) || folder == Steam.Cache ? "Steam" : "PC";
+            folder.Contains("steamapps", StringComparison.OrdinalIgnoreCase) || folder == Steam.Cache || folder == Steam.Earlier ? "Steam" : "PC";
         foreach (var e in Editions.EnumerateObject())
         {
             if (!Supported(e.Name) || e.Value.ValueKind != JsonValueKind.Object) continue;
@@ -117,7 +117,8 @@ internal sealed record Source(string Folder, string Exe, string Version, string 
         string? val(string key, string property) => Registry.GetValue(key, property, null) as string;
         try
         {
-            if (File.Exists(Path.Combine(Steam.Cache, "Terraria.exe"))) list.Add(Steam.Cache);
+            foreach (string copy in new[] { Steam.Cache, Steam.Earlier })
+                if (File.Exists(Path.Combine(copy, "Terraria.exe"))) list.Add(copy);
             var steam = val(@"HKEY_CURRENT_USER\Software\Valve\Steam", "SteamPath") ??
                         val(@"HKEY_LOCAL_MACHINE\SOFTWARE\WOW6432Node\Valve\Steam", "InstallPath");
             if (!string.IsNullOrEmpty(steam)) list.AddRange(SteamFolders(steam));

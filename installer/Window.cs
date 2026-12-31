@@ -66,7 +66,7 @@ internal sealed class Window : Form
             e.Graphics.PixelOffsetMode = PixelOffsetMode.Half;
             e.Graphics.DrawImage(bitmap,(picture.Width-width)/2,(picture.Height-width)/2,width,width);
         };
-        target.Text = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),"Terraria 1.4.6.2 for Vita");
+        target.Text = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),"Terraria for Vita");
         pickGame.Click += (_,_) => Browse(true);
         pickOut.Click += (_,_) => Browse(false);
         source.SelectedIndexChanged += (_,_) => InspectSource();
@@ -134,7 +134,7 @@ internal sealed class Window : Form
         title.Text="Build Terraria for PS Vita";
         about.Text="Use your own Steam copy of Terraria 1.4.6.2 or select Download 1.4.6.2 below. First use needs internet for build tools from GitHub and PyPI.";
         foreach (var c in new Control[]{title,about,game,source,pickGame,edition,output,target,pickOut,hint,details,download,console,primary}) c.Visible=true;
-        hint.Text=message ?? "Allow 5 GB for temporary files and 4 GB for output. Steam downloads a separate copy to %LOCALAPPDATA%\\TVI\\Steam (up to 2.5 GB extra).";
+        hint.Text=message ?? "Allow 5 GB for temporary files and 2 GB for output. A separate Steam download takes up to 2.5 GB extra. Details shows its folder.";
         primary.Text="Build for PS Vita";
         AcceptButton=primary; CancelButton=null;
     }

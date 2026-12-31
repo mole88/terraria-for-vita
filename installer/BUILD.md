@@ -1,6 +1,6 @@
 # Windows installer source
 
-This folder contains the Windows program from the [installer release](https://github.com/mole88/terraria-for-vita/releases/tag/v0.4.2).
+This folder contains the Windows program from the [installer release](https://github.com/mole88/terraria-for-vita/releases/tag/v0.5.1).
 It checks your copy of Terraria, downloads 1.4.6.2 from Steam if you ask it to, runs the build and verifies the result.
 
 | File | Purpose |

@@ -1,13 +1,44 @@
+using System.Security.AccessControl;
 using System.Security.Cryptography;
+using System.Security.Principal;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.IO.Compression;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 
 internal static class Paths
 {
     internal static string App => Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory);
-    internal static string Cache => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TVI");
+    internal static string Profile { get; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TVI");
+    // The Vita compiler takes paths in the ANSI code page: a user name in another alphabet is lost there. Spaces and
+    // shell characters break rules of the SDK. Such a profile works in a private folder of ProgramData.
+    internal static bool Plain(string path) => Regex.IsMatch(path, @"^[A-Za-z]:[A-Za-z0-9_.\\-]+$");
+    internal static string Cache { get; } = Plain(Profile) ? Profile : Common() ?? Profile;
+    static string? Common()
+    {
+        try
+        {
+            var user = WindowsIdentity.GetCurrent().User!;
+            string root = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
+            string path = Path.Combine(root, "TVI-" + Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(user.Value)))[..8]);
+            var admins = new SecurityIdentifier(WellKnownSidType.BuiltinAdministratorsSid, null);
+            var system = new SecurityIdentifier(WellKnownSidType.LocalSystemSid, null);
+            var folder = new DirectoryInfo(path);
+            if (!folder.Exists)
+            {
+                var access = new DirectorySecurity();
+                access.SetAccessRuleProtection(true, false);
+                foreach (var sid in new[] { user, admins, system })
+                    access.AddAccessRule(new FileSystemAccessRule(sid, FileSystemRights.FullControl,
+                        InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit, PropagationFlags.None, AccessControlType.Allow));
+                folder.Create(access);
+            }
+            var owner = folder.GetAccessControl().GetOwner(typeof(SecurityIdentifier));
+            return Plain(path) && (user.Equals(owner) || admins.Equals(owner)) ? path : null;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or SystemException) { return null; }
+    }
     internal static string Reports => Path.Combine(Cache, "Reports");
     internal static string Hash(string file)
     {
@@ -148,11 +179,17 @@ internal static class Paths
                 var cmd = Engine.Command(Path.Combine(stage,"python/python.exe"), stage, stage,
                     "-I", "-S", "-B", Path.Combine(stage,"provision.py"));
                 int exit = Engine.Child(cmd, line => {
-                    if (System.Text.RegularExpressions.Regex.IsMatch(line, @"^\d+/\d+$"))
+                    if (Regex.IsMatch(line, @"^\d+/\d+$"))
                         progress?.Invoke($"Downloading build tools ({line})");
                 },token).GetAwaiter().GetResult();
                 if (exit != 0)
-                    throw new Problem("Could not install build tools. Check your connection to GitHub and PyPI, then retry.", $"Provision-{exit}");
+                    throw new Problem(exit switch {
+                        11 => "Not enough disk space for the build tools. Free some space and retry.",
+                        12 => "An antivirus or another program blocked a build tool. Look at the protection history, then retry.",
+                        13 => "Windows could not verify the certificate of GitHub or PyPI. Check the date and time, then retry.",
+                        15 => "A downloaded build tool is damaged. Retry. A proxy or an antivirus may change downloads.",
+                        _ => "Could not install build tools. Check your connection to GitHub and PyPI, then retry."
+                    }, $"Provision-{exit}");
             }
             if (!Good(stage)) throw new Problem("A native tool failed verification.", "ToolMismatch");
             token.ThrowIfCancellationRequested();

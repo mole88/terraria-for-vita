@@ -6,6 +6,7 @@ internal sealed class Steam
     internal const string AppId = "105600", Depot = "105601", Manifest = "7870542231852314838";
     internal const string ConsoleCommand = "download_depot " + AppId + " " + Depot + " " + Manifest;
     internal static string Cache => Path.Combine(Paths.Cache,"Steam",AppId,Depot,Manifest);
+    internal static string Earlier => Path.Combine(Paths.Profile,"Steam",AppId,Depot,Manifest); // of 0.4.2 and older
     internal const string Marker = "Use the Steam Mobile App to sign in with this QR code:";
     internal static string Expiry(bool approved) => approved ? "Steam download timed out. Retry to resume." : "This QR session expired. Try Download 1.4.6.2 again.";
     internal static string Failure(string line)

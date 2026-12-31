@@ -1,13 +1,13 @@
-# Windows installer 0.4 components
+# Windows installer 0.5 components
 
-The [installer](https://github.com/mole88/terraria-for-vita/releases/tag/v0.4.2) includes a Windows GUI, a local build kit and supporting tools. It builds Terraria 1.4.6.2 for PS Vita. The installer is unsigned.
+The [installer](https://github.com/mole88/terraria-for-vita/releases/tag/v0.5.1) includes a Windows GUI, a local build kit and supporting tools. It builds Terraria 1.4.6.2 for PS Vita. The installer is unsigned.
 
 ## Source and notices
 
 - **Windows GUI** - The source is in [installer](../installer/BUILD.md) and in `installer-src.zip`. Follow `BUILD.md`. Use .NET SDK 10.0.401 on Windows x64.
 - **Build scripts** - `source.zip` contains the Python build scripts and the Vita-specific edits. The build obtains game inputs locally. Keep your inputs, VPK, game data and saves private.
 - **Steam download** - [DepotDownloader 3.4.0](https://github.com/SteamRE/DepotDownloader/tree/DepotDownloader_3.4.0) is a separate GPL-2.0 program. Its modified source is in `native.zip/depot/ClientSource.zip` alongside the license. The changes select the supported manifest, use .NET 10 and keep account settings in memory. See `THIRD-PARTY.txt` for the build command. You can also use the official Steam client.
-- **SteamKit2 3.2.0** - The unmodified LGPL-2.1-only library is a separate DLL. Download the [corresponding source](https://github.com/mole88/terraria-for-vita/releases/download/v0.4.2/SteamKit2-3.2.0-source.zip) from this release or [upstream](https://github.com/SteamRE/SteamKit/tree/c31ce16a766c35a0a3a94a6802f13e9bbd2a1281). With .NET 8, build `SteamKit2/SteamKit2/SteamKit2.csproj` in Release mode. For a modified client, build DepotDownloader against your library, then run that client separately. The installer validates its managed cache.
+- **SteamKit2 3.2.0** - The unmodified LGPL-2.1-only library is a separate DLL. Download the [corresponding source](https://github.com/mole88/terraria-for-vita/releases/download/v0.5.1/SteamKit2-3.2.0-source.zip) from this release or [upstream](https://github.com/SteamRE/SteamKit/tree/c31ce16a766c35a0a3a94a6802f13e9bbd2a1281). With .NET 8, build `SteamKit2/SteamKit2/SteamKit2.csproj` in Release mode. For a modified client, build DepotDownloader against your library, then run that client separately. The installer validates its managed cache.
 - **Notices** - `licenses.zip` contains dependency licenses, upstream notices and the additional source inventory. The original component licenses govern each dependency. The project MIT license does not cover Terraria or third-party components.
 
 ## What ships in the installer
@@ -20,6 +20,7 @@ The [installer](https://github.com/mole88/terraria-for-vita/releases/tag/v0.4.2)
 | [ILSpy](https://github.com/icsharpcode/ILSpy/tree/v9.1) | 9.1.0.7988 | MIT |
 | [FNA](https://github.com/FNA-XNA/FNA/tree/6f9735ad5b495b36581b1387824fa57f371937a2) | 6f9735ad | Ms-PL and accompanying notices under `native.zip/fna-licenses/` |
 | [SDL2](https://github.com/libsdl-org/SDL/tree/release-2.32.10) | 2.32.10 | Zlib |
+| [python-lz4](https://github.com/python-lz4/python-lz4) | 4.4.5 | BSD-3-Clause, with the LZ4 library under BSD-2-Clause. Notices in `native.zip/python/Lib/site-packages/lz4-4.4.5.dist-info/` |
 | [CMake](https://cmake.org/) | 3.31.6 | BSD-3-Clause and upstream notices in `licenses.zip/additional/cmake/` |
 | [Ninja](https://ninja-build.org/) | 1.11.1.4 wheel | Apache-2.0 |
 

@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 
 internal sealed record Step(string Title, int Percent, string Detail);
 internal sealed class Engine(Action<Step> notify, CancellationToken token)
@@ -10,12 +11,12 @@ internal sealed class Engine(Action<Step> notify, CancellationToken token)
     internal string? LogName { get; private set; }
     static readonly string Version = typeof(Engine).Assembly.GetName().Version!.ToString(3);
 
-    // The clipboard summary and log must never contain a command line, path,
-    // exception message, or arbitrary text forwarded by a child process.
+    // The clipboard summary must never contain a command line, path, exception message, or arbitrary
+    // text forwarded by a child process. The log may quote the last lines of a failed tool: see Quote.
     internal static bool TraceEvent(string[] parts) =>
         parts is ["TRACE", "ILSpy" or "Terraria" or "ReLogic" or "ExtractLibs" or "ExtractTables" or
                   "SeedWorld" or "PatchWorker" or "Bases" or "Retry" or "Edits" or "Generators" or
-                  "Tables" or "Gameplay" or "Worldgen" or "Auxiliary" or "Manifest" or "CMake" or
+                  "Tables" or "Gameplay" or "Worldgen" or "Auxiliary" or "Languages" or "Manifest" or "CMake" or
                   "Ninja" or "PackVpk" or "StageVpk" or "Content" or "Music" or "CopiedInputs" or "VerifyVpk" or
                   "VerifyMusic" or "VerifyContent" or "Receipt" or
                   "regen" or "gen_npc_profile" or "gen_npc_state" or "gen_projectile_state" or
@@ -32,9 +33,9 @@ internal sealed class Engine(Action<Step> notify, CancellationToken token)
         if (parts.Length is not (3 or 4) || parts[0] != "FAIL" ||
             !(Labels.ContainsKey(parts[1]) || parts[1] == "Preparing")) return null;
         if (parts[2] is not ("OutOfMemory" or "ProcessExit" or "DiskFull" or "AccessDenied" or
-            "MissingOutput" or "OutputMismatch" or "ExeChanged" or "LibraryChanged" or
+            "Blocked" or "LanguageMismatch" or "MissingOutput" or "OutputMismatch" or "ExeChanged" or "LibraryChanged" or
             "FileNotFoundError" or "PermissionError" or "FileExistsError" or "OSError" or
-            "ValueError" or "RuntimeError" or "MemoryError" or "KeyError" or "JSONDecodeError" or
+            "ValueError" or "RuntimeError" or "TypeError" or "IndexError" or "UnicodeEncodeError" or "MemoryError" or "KeyError" or "JSONDecodeError" or
             "UnicodeDecodeError" or "BadZipFile" or "ImportError" or "ModuleNotFoundError") &&
             PatchFailure(parts) == null) return null;
         if (parts.Length == 3) return parts[2];
@@ -49,6 +50,27 @@ internal sealed class Engine(Action<Step> notify, CancellationToken token)
         ["Assets"] = "Converting textures, fonts and sounds",
         ["Music"] = "Converting music", ["Verify"] = "Verifying the VPK and data", ["Publish"] = "Checking the output"
     };
+    internal static string? Advice(string? code) => code?.Split('-')[0] switch {
+        "Blocked" => "An antivirus or a Windows policy blocked a file of the build. Look at the protection history, allow that file and retry.",
+        "OutOfMemory" or "MemoryError" => "Out of memory. Close other apps and retry.",
+        "DiskFull" => "The disk is full. Free some space and retry.",
+        "AccessDenied" or "PermissionError" => "Another program holds a file of the build or access to it is denied. Pause backup and sync apps, then retry.",
+        _ => null
+    };
+
+    // A second barrier after the worker: no folders, user or computer names in a quoted line.
+    internal static string Quote(string line)
+    {
+        foreach (string name in new[] { Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), Environment.UserName,
+                                        Environment.MachineName, Environment.UserDomainName })
+            if (name.Length > 1)
+                foreach (string spelling in new[] { name, name.Replace('\\', '/'), name.Replace(@"\", @"\\") })
+                    line = Regex.Replace(line, @"(?<!\w)" + Regex.Escape(spelling) + @"(?!\w)", "<name>", RegexOptions.IgnoreCase);
+        line = Regex.Replace(line, "(?:[A-Za-z]:|\\\\)[\\\\/][^\\s\"']*", m => "<path>/" + m.Value.Split('\\', '/')[^1]);
+        line = new string(line.Select(c => char.IsControl(c) ? ' ' : c).ToArray()).Trim();
+        return line.Length > 200 ? line[..200] : line;
+    }
+    internal static bool Product(string name) => Regex.IsMatch(name, @"^[A-Za-z0-9_.+-]{1,80}$");
     internal static string? PatchFailure(string[] parts)
     {
         if (parts is ["FAIL", "Patch", "OutOfMemory"]) return "Out of memory. Close other apps and retry";
@@ -92,7 +114,7 @@ internal sealed class Engine(Action<Step> notify, CancellationToken token)
         info.Environment["VITASDK"] = Path.Combine(kit, "vita").Replace('\\','/');
         return info;
     }
-    internal static async Task<int> Child(ProcessStartInfo info, Action<string> onLine, CancellationToken cancel)
+    internal static async Task<int> Child(ProcessStartInfo info, Action<string> onLine, CancellationToken cancel, Queue<string>? errorTail = null)
     {
         cancel.ThrowIfCancellationRequested();
         using var process = new Process { StartInfo = info };
@@ -104,7 +126,17 @@ internal sealed class Engine(Action<Step> notify, CancellationToken token)
             catch (Exception e) when (e is InvalidOperationException or System.ComponentModel.Win32Exception) { }
         }
         using var reg = cancel.Register(Kill);
-        var errors = process.StandardError.BaseStream.CopyToAsync(Stream.Null);
+        async Task Errors()
+        {
+            // Always read to the end, or a full pipe stops the child.
+            while (await process.StandardError.ReadLineAsync() is string line)
+            {
+                if (errorTail == null || line.Trim().Length == 0) continue;
+                errorTail.Enqueue(line);
+                if (errorTail.Count > 12) errorTail.Dequeue();
+            }
+        }
+        var errors = Errors();
         try
         {
             while (await process.StandardOutput.ReadLineAsync() is string line)
@@ -155,12 +187,23 @@ internal sealed class Engine(Action<Step> notify, CancellationToken token)
         }
         if (empty) { try { Directory.Delete(backup, false); } catch (IOException) { } }
     }
+    // Only one installer runs at a time, so a temporary folder in the cache or beside the output is left by a killed run.
+    internal static int CleanupOld(string folder)
+    {
+        int count = 0;
+        if (Directory.Exists(folder)) foreach (string path in Directory.GetDirectories(folder, ".tvi-*"))
+        {
+            CleanupOwn(folder, path);
+            if (!Directory.Exists(path)) count++;
+        }
+        return count;
+    }
     internal static void CleanupOwn(string root, string path)
     {
         try
         {
             if (!Directory.Exists(path) || Path.GetDirectoryName(Path.GetFullPath(path)) != root ||
-                !System.Text.RegularExpressions.Regex.IsMatch(Path.GetFileName(path), @"^\.tvi-[0-9a-f]{12}$")) return;
+                !Regex.IsMatch(Path.GetFileName(path), @"^\.tvi-[0-9a-f]{12}$")) return;
             foreach (var _ in Paths.Files(path, CancellationToken.None)) { }
             Directory.Delete(path, true);
         }
@@ -180,6 +223,7 @@ internal sealed class Engine(Action<Step> notify, CancellationToken token)
         string phase = "Source", operation = "", gameVersion = "unknown";
         int percentDone = 0, retries = 0;
         bool verified = false, memoryFailure = false;
+        string product = "";
         string trees = "";
         using var log = new StreamWriter(Path.Combine(Paths.Reports, LogName), false, Encoding.UTF8) { AutoFlush = true };
         void Trace(string message) => log.WriteLine($"{watch.Elapsed:hh\\:mm\\:ss} {message}");
@@ -217,8 +261,9 @@ internal sealed class Engine(Action<Step> notify, CancellationToken token)
                 (Paths.Overlap(cache, source.Folder) && !string.Equals(source.Folder, Steam.Cache, StringComparison.OrdinalIgnoreCase)))
                 throw new Problem("Choose separate game, installer, cache and output folders. None can be inside another.", "Overlap");
             CheckOutput(target);
+            if (CleanupOld(cache) + CleanupOld(parent) is > 0 and var old) Trace($"Removed {old} temporary folders of interrupted runs");
             Trace($"Free MiB cache {new DriveInfo(Path.GetPathRoot(cache)!).AvailableFreeSpace >> 20} output {new DriveInfo(Path.GetPathRoot(target)!).AvailableFreeSpace >> 20}");
-            Paths.RequireSpace((cache, 5120), (target, 4096));
+            Paths.RequireSpace((cache, 5120), (target, 2048));
             Paths.Writable(cache);
             Paths.Writable(parent);
             work = Path.Combine(cache, ".tvi-" + id);
@@ -245,12 +290,14 @@ internal sealed class Engine(Action<Step> notify, CancellationToken token)
             var cmd = Command(Path.Combine(kit,"python/python.exe"), pub, kit, "-u", Path.Combine(pub,"tools/installer/build.py"),
                               source.Edition, source.Exe, source.Content, stage, report);
             string? failureCode = null, patchFailure = null;
+            int quoted = 0;
+            var errors = new Queue<string>();
             int code = await Child(cmd, line => {
                 var parts = line.Split('|');
                 if (TraceEvent(parts))
                 {
                     if (parts[2] is "Start" or "Count") operation = parts[1];
-                    if (parts is [_, "Retry", "Count", _]) retries++;
+                    if (parts is [_, "Retry", "Count", _]) { retries++; product = ""; }
                     if (parts[2] == "OutOfMemory") { memoryFailure = true; Memory(); }
                     Trace($"{phase} {parts[1]} {parts[2]} {long.Parse(parts[3])}");
                 }
@@ -259,6 +306,15 @@ internal sealed class Engine(Action<Step> notify, CancellationToken token)
                 {
                     Trace($"Decompiled {parts[1]} files {filesCount}, SHA-256 {hash}");
                     trees += $" {parts[1]}={hash[..12]}";
+                }
+                else if (parts is ["AT", var name] && Product(name))
+                {
+                    product = name;
+                    Trace($"{phase} failed at {name}");
+                }
+                else if (line.StartsWith("LOG|", StringComparison.Ordinal))
+                {
+                    if (quoted++ < 60) Trace("  " + Quote(line[4..]));
                 }
                 else if (FailureCode(parts) is string failure)
                 {
@@ -275,12 +331,14 @@ internal sealed class Engine(Action<Step> notify, CancellationToken token)
                     if (phase is "Patch" or "Translate") Memory();
                     Update(label, Math.Clamp(pct,0,99));
                 }
-            }, token);
+            }, token, errors);
             Trace($"Build worker exit {code}");
+            // Python itself or an unexpected error of the worker. The traceback has our own source lines only.
+            if (code != 0 && failureCode == null) foreach (string line in errors) Trace("  " + Quote(line));
             if (code != 0 && patchFailure != null)
                 throw new Problem($"Patch failed. {patchFailure}. Open Details to copy the report.", failureCode);
             if (code != 0 || !File.Exists(report))
-                throw new Problem($"{last} failed. Open Details to copy the report.",
+                throw new Problem(Advice(failureCode) ?? $"{last} failed. Open Details to copy the report.",
                                   failureCode ?? (code == 0 ? "MissingReceipt" : $"WorkerExit-{code}"));
             token.ThrowIfCancellationRequested();
             if (Paths.Overlap(Paths.Full(source.Folder), Paths.Full(target))) throw new Problem("Output folder changed.");
@@ -308,6 +366,7 @@ internal sealed class Engine(Action<Step> notify, CancellationToken token)
         {
             string reason = (e as Problem)?.Code ?? $"{e.GetType().Name}-{e.HResult:X8}";
             string step = operation.Length > 0 ? $"{phase}/{operation}" : phase;
+            if (product.Length > 0) step += "/" + product;
             Summary = $"TVI {Version} | {step} {percentDone}% | {reason} | game {gameVersion} " +
                       $"{(verified ? "verified" : "unverified")} | Windows {Environment.OSVersion.Version.Build} | " +
                       $"{(int)watch.Elapsed.TotalSeconds}s | retries {retries}" + (memoryFailure ? " | OOM" : "") + trees;

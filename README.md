@@ -6,7 +6,7 @@
   An unofficial native port of Terraria 1.4.6.2 for PlayStation Vita
 </p>
 <p align="center">
-  <a href="https://github.com/mole88/terraria-for-vita/releases/download/v0.4.2/TerrariaVitaInstaller-win-x64.zip"><img src="docs/readme/badges/download.svg" alt="Download the Windows installer v0.4.2"></a>
+  <a href="https://github.com/mole88/terraria-for-vita/releases/download/v0.5.1/TerrariaVitaInstaller-win-x64.zip"><img src="docs/readme/badges/download.svg" alt="Download the Windows installer v0.5.1"></a>
   <a href="https://store.steampowered.com/app/105600/Terraria/"><img src="docs/readme/badges/terraria.svg" alt="Terraria 1.4.6.2"></a>
   <a href="#status"><img src="docs/readme/badges/platform.svg" alt="Platform: PS Vita"></a>
   <a href="LICENSE"><img src="docs/readme/badges/license.svg" alt="License: MIT"></a>
@@ -25,10 +25,10 @@
 
 ## <img src="docs/readme/icons/installation.svg" alt="" width="28" align="absmiddle">&nbsp;Installation
 
-You need a Windows 10/11 x64 PC with 12 GB free and a homebrew-enabled Vita with [VitaShell](https://github.com/TheOfficialFloW/VitaShell/releases) and 3.5 GB free.
+You need a Windows 10/11 x64 PC with 10 GB free and a homebrew-enabled Vita with [VitaShell](https://github.com/TheOfficialFloW/VitaShell/releases) and 2 GB free.
 The [full guide](docs/INSTALLATION.md) covers every step in detail.
 
-1. **Build.** Extract the entire [installer ZIP](https://github.com/mole88/terraria-for-vita/releases/download/v0.4.2/TerrariaVitaInstaller-win-x64.zip) and run `TerrariaVitaInstaller.exe`. Select your game folder and an empty output folder, then click **Build for PS Vita**. This takes about an hour.
+1. **Build.** Extract the entire [installer ZIP](https://github.com/mole88/terraria-for-vita/releases/download/v0.5.1/TerrariaVitaInstaller-win-x64.zip) and run `TerrariaVitaInstaller.exe`. Select your game folder and an empty output folder, then click **Build for PS Vita**. This takes about an hour.
 2. **Copy.** Transfer the `terraria-native` folder to `ux0:data/` with VitaShell.
 3. **Install.** Transfer `terraria.vpk`, open it in VitaShell and start the game from LiveArea.
 
@@ -60,13 +60,39 @@ The [full guide](docs/INSTALLATION.md) covers every step in detail.
   </tr>
   <tr>
     <td align="center" width="92"><img src="docs/readme/buttons/select.svg" alt="SELECT" align="absmiddle"></td><td>Mount</td>
-    <td align="center" width="72"><img src="docs/readme/buttons/square.svg" alt="Square" align="absmiddle"></td><td>Smart cursor (hold)</td>
+    <td align="center" width="72"><img src="docs/readme/buttons/square.svg" alt="Square" align="absmiddle"></td><td>Smart cursor on / off</td>
+  </tr>
+  <tr>
+    <td align="center" width="92"><img src="docs/readme/buttons/rear-top-left.svg" alt="Rear touch panel, top left" align="absmiddle"></td><td>Smart select (hold)</td>
+    <td align="center" width="72"><img src="docs/readme/buttons/rear-top-right.svg" alt="Rear touch panel, top right" align="absmiddle"></td><td>Lock on to an enemy</td>
+  </tr>
+  <tr>
+    <td align="center" width="92"><img src="docs/readme/buttons/rear-bottom-left.svg" alt="Rear touch panel, bottom left" align="absmiddle"></td><td>Quick mana</td>
+    <td align="center" width="72"><img src="docs/readme/buttons/rear-bottom-right.svg" alt="Rear touch panel, bottom right" align="absmiddle"></td><td>Next loadout</td>
   </tr>
 </table>
 
-<img src="docs/readme/buttons/start.svg" alt="START" align="absmiddle"> + <img src="docs/readme/buttons/select.svg" alt="SELECT" align="absmiddle"> saves and exits. With the inventory open, <img src="docs/readme/buttons/start.svg" alt="START" align="absmiddle"> opens Settings.
+<img src="docs/readme/buttons/start.svg" alt="START" align="absmiddle"> + <img src="docs/readme/buttons/select.svg" alt="SELECT" align="absmiddle"> saves and exits. <img src="docs/readme/buttons/select.svg" alt="SELECT" align="absmiddle"> + <img src="docs/readme/buttons/l.svg" alt="L" align="absmiddle"> / <img src="docs/readme/buttons/r.svg" alt="R" align="absmiddle"> zooms the camera.
+On the map, <img src="docs/readme/buttons/l.svg" alt="L" align="absmiddle"> / <img src="docs/readme/buttons/r.svg" alt="R" align="absmiddle"> or the top of the rear touch panel zooms.
 
-The touchscreen and rear touch pad also work. There are four more presets and full rebinding in **Settings &#8594; Controls**.
+With the inventory open:
+
+<table>
+  <tr>
+    <td align="center" width="92"><img src="docs/readme/buttons/cross.svg" alt="Cross" align="absmiddle"></td><td>Pick up / place</td>
+    <td align="center" width="72"><img src="docs/readme/buttons/l.svg" alt="L" align="absmiddle"></td><td>Take one, use or open</td>
+  </tr>
+  <tr>
+    <td align="center" width="92"><img src="docs/readme/buttons/square.svg" alt="Square" align="absmiddle"></td><td>Equip</td>
+    <td align="center" width="72"><img src="docs/readme/buttons/r.svg" alt="R" align="absmiddle"></td><td>Favorite, move to chest or sell</td>
+  </tr>
+  <tr>
+    <td align="center" width="92"><img src="docs/readme/buttons/select.svg" alt="SELECT" align="absmiddle"></td><td>Trash</td>
+    <td align="center" width="72"><img src="docs/readme/buttons/start.svg" alt="START" align="absmiddle"></td><td>Settings</td>
+  </tr>
+</table>
+
+The front touchscreen also works. There are four more presets and full rebinding in **Settings &#8594; Controls**.
 
 ## <img src="docs/readme/icons/screenshots.svg" alt="" width="28" align="absmiddle">&nbsp;Screenshots
 
@@ -86,17 +112,19 @@ The touchscreen and rear touch pad also work. There are four more presets and fu
 | Feature | Support |
 | --- | --- |
 | Single player | Pre-Hardmode, Hardmode, bosses, events and Journey Mode |
-| World generation | Small, Medium and Large worlds, all nine special seeds and 16 secret seed phrases |
-| Languages | English and Russian |
-| Multiplayer | Experimental. Use **Join via IP** to connect to a 1.4.6.2 server. Chat is unavailable. |
-| Hosting on Vita and mods | Unsupported |
+| World generation | Small, Medium and Large worlds, all nine special seeds and 34 secret seed phrases |
+| Languages | All twelve languages of the PC game. Some Vita-specific labels stay in English. |
+| Multiplayer | Experimental. Join a 1.4.6.2 game on your local network or by IP address. Hold L and press SELECT to chat. |
+| Hosting on Vita | Experimental. Up to seven guests can join. |
+| Mods | Unsupported |
 
 ## <img src="docs/readme/icons/known-issues.svg" alt="" width="28" align="absmiddle">&nbsp;Known issues
 
 - Boss fights can pause for a few seconds at the start. Frame rates may drop below 30 FPS during intense fights.
 - Music may briefly cut out at nightfall.
+- Textures may turn black when you join a server. If this happens, close the game completely and start it again.
 - Creating a Small world takes about a minute on the Vita.
-- The game supports 16 of the 38 secret seed phrases. If a phrase is unsupported, the game displays a message and skips world creation.
+- The game supports 34 of the 38 secret seed phrases. If a phrase is unsupported, the game displays a message and skips world creation.
 
 ## <img src="docs/readme/icons/files.svg" alt="" width="28" align="absmiddle">&nbsp;Files on the Vita
 
@@ -116,7 +144,7 @@ ux0:data/terraria-native/
 The installer checks `Terraria.exe` and `Content`, translates the game code into C, applies the Vita changes and compiles it with VitaSDK.
 It packages graphics, sound and music from your copy separately. This is why installing the VPK alone leaves the game without its data.
 
-The repository contains the [installer source](installer/BUILD.md) and a small [support library](docs/DEVELOPMENT.md) with its tests. The build scripts ship inside the [release](https://github.com/mole88/terraria-for-vita/releases/tag/v0.4.2).
+The repository contains the [installer source](installer/BUILD.md) and a small [support library](docs/DEVELOPMENT.md) with its tests. The build scripts ship inside the [release](https://github.com/mole88/terraria-for-vita/releases/tag/v0.5.1).
 
 ## <img src="docs/readme/icons/credits.svg" alt="" width="28" align="absmiddle">&nbsp;Credits
 

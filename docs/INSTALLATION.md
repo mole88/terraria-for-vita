@@ -12,15 +12,15 @@ The [README](../README.md#installation) has the short version. This page covers 
 ## What you need
 
 - Your own Windows copy of **Terraria 1.4.6.2** from [Steam](https://store.steampowered.com/app/105600/Terraria/). GOG copies and all other versions are unsupported.
-- A PC with Windows 10/11 x64. Allow 5 GB on the system drive, 4 GB for output and up to 2.5 GB extra for Steam.
-- A homebrew-enabled Vita with [VitaShell](https://github.com/TheOfficialFloW/VitaShell/releases) and at least 3.5 GB free on `ux0:`.
+- A PC with Windows 10/11 x64. Allow 10 GB free.
+- A homebrew-enabled Vita with [VitaShell](https://github.com/TheOfficialFloW/VitaShell/releases) and at least 2 GB free on `ux0:`.
 - An internet connection for the first build, which downloads tools from GitHub and PyPI.
 
 The build takes about an hour. It creates **both the VPK and the game data** on your PC.
 
 ## Build on your PC
 
-1. Download [TerrariaVitaInstaller-win-x64.zip](https://github.com/mole88/terraria-for-vita/releases/download/v0.4.2/TerrariaVitaInstaller-win-x64.zip) (154 MiB).
+1. Download [TerrariaVitaInstaller-win-x64.zip](https://github.com/mole88/terraria-for-vita/releases/download/v0.5.1/TerrariaVitaInstaller-win-x64.zip) (154 MiB).
    Extract the entire ZIP to a local NTFS folder and keep the inner archives intact.
 2. Run `TerrariaVitaInstaller.exe` without administrator rights. The installer is unsigned.
 3. Set **Output folder** to an empty folder outside the game and installer folders.
@@ -70,9 +70,10 @@ These steps are for a first installation. If the port is already on your Vita, s
 ## Update the port
 
 1. Back up `players/` and `worlds/` under `ux0:data/terraria-native/steam-329/`.
-2. Replace only `content/` and `music/` under `steam-329/` and keep your saves.
-   If your v0.3 game data is unchanged, skip this step.
-3. Copy the new `terraria.vpk` to the Vita and install it with VitaShell.
+2. Copy the new `terraria.vpk` to the Vita and install it with VitaShell.
+3. Replace only `content/` and `music/` under `steam-329/` and keep your saves. Delete the old two folders first to free the space.
+
+Always update both. Version 0.5 stores the textures compressed, and a game from 0.4 or older cannot read them.
 
 ## Move from 1.4.5.8
 

@@ -10,9 +10,14 @@ internal static class Program
         IOException => "A file could not be read or written. Check free space, close open files and retry.",
         _ => "The build could not continue. Check Details and retry with a clean copy of the installer."
     };
+    // Child programs inherit the mode. A missing library or a crash ends the child with a code. A system error box
+    // of a windowless child would hold the build forever.
+    [DllImport("kernel32.dll")]
+    static extern uint SetErrorMode(uint mode);
     [STAThread]
     static int Main(string[] args)
     {
+        SetErrorMode(0x8003); // FAILCRITICALERRORS, NOGPFAULTERRORBOX, NOOPENFILEERRORBOX
         ApplicationConfiguration.Initialize();
         bool normal = args.Length == 0 || args is ["--steam"];
         try
